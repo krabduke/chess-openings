@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Caro-Kann help sheet</title>
+<meta name="claude:search" content="A chess study sheet for playing the Caro-Kann Defense as Black. Shows the Advance, Exchange and Classical variations on drawn boards with arrows, move by move, and has a practice board where you play Black's moves from memory. Bold blue boards with orange arrows. Also: opening cheat sheet, chess opening trainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1430);--ink:light-dark(#131a3d,#eef1ff);--soft:light-dark(#e6ecff,#1a2350);--blue:#2446b8;--or:#ff6a13;--btn:light-dark(#fff,#0e1430)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(28px,4vw,56px) max(16px,5vw)}
+.in{max-width:1080px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.top{align-items:start}
+header,#practice{background:var(--blue);color:#fff}
+section:nth-of-type(even):not(#practice){background:var(--soft)}
+h1,h2{line-height:1.05;margin:0 0 14px;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:18px;margin:20px 0 4px}p{margin:0 0 12px;max-width:62ch}ul{margin:0;padding-left:1.1em}li{margin:5px 0}
+.if{display:grid;gap:10px;margin-top:18px}
+.if a{display:block;background:#fff;color:#131a3d;padding:12px 16px;text-decoration:none;border-radius:6px}
+.if b{display:block;font-size:21px;line-height:1.2}
+.if a:hover{background:#ffe3d1}
+.bd{position:relative;max-width:460px;width:100%;margin:auto}.bd svg{display:block;width:100%;border-radius:4px}
+.cap{max-width:460px;margin:10px auto 0;min-height:4.6em}
+.nav{display:flex;gap:8px;max-width:460px;margin:10px auto 0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:2px solid currentColor;background:transparent;border-radius:6px;padding:4px 14px}
+.nav button{flex:1;font-weight:700}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.mv{display:grid;grid-template-columns:1.6em minmax(0,1fr) minmax(0,1fr);gap:4px 6px;align-items:center;max-width:360px}
+.mv button{border:0;text-align:left;padding:4px 12px}.mv button.k{font-weight:700;background:var(--btn);box-shadow:inset 0 0 0 1px light-dark(#b9c6f2,#3a4785)}
+.mv button[aria-current=true]{background:var(--or);color:#131a3d;box-shadow:none}
+.say{font-size:clamp(20px,2.4vw,25px);line-height:1.25;font-weight:700}
+.sq{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
+.sq button{min-height:0;border:0;border-radius:0;padding:0}.sq .on{box-shadow:inset 0 0 0 4px var(--or)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.pick button[aria-pressed=true]{background:#fff;color:#131a3d;border-color:#fff}
+#msg{font-size:22px;line-height:1.3;font-weight:700;min-height:4em}
+footer{font-size:15px}footer a{color:inherit}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="in two"><div>
+<h1>Caro-Kann help sheet</h1>
+<p>You are Black. Your first two moves are always the same: <b>c6</b>, then <b>d5</b>. Then look at what White does with the e4 pawn.</p>
+<nav class="if">
+<a href="#advance"><b>They push it: hit back with c5</b>Advance variation</a>
+<a href="#exchange"><b>They take: take back with the c-pawn</b>Exchange variation</a>
+<a href="#classical"><b>They guard it: you take on e4</b>Classical variation</a></nav>
+</div><div><div class="bd" id="hero"></div></div></div></header>
+
+<section id="advance"><div class="in"><h2>Advance: they push to e5</h2><div class="two top"><div class="view" data-l="advance"></div><div>
+<p class="say">Break the centre. Every piece gangs up on the c5 and e5 pawns.</p>
+<div class="mv"></div>
+<h3>What each piece is for</h3><ul>
+<li><b>c-pawn</b> goes to c5 to attack the centre.</li>
+<li><b>Queen's knight</b> goes to c6 to hit e5.</li>
+<li><b>Light bishop</b> waits for the knight on f3, then pins it from g4. A pinned knight can't really defend e5.</li>
+<li><b>e-pawn</b> goes to e6, opening the dark bishop's path to c5.</li>
+<li><b>King's knight</b> goes to e7, then chases White's dark bishop: f5 if it sits on e3, g6 if it sits on f4.</li></ul>
+<h3>If they don't take on c5</h3><p>Same plan. Knight to c6, pin on g4, pawn to e6.</p>
+</div></div></div></section>
+
+<section id="exchange"><div class="in"><h2>Exchange: they take on d5</h2><div class="two top"><div class="view" data-l="exchange"></div><div>
+<p class="say">Learn one setup: knights, bishop out, e6, other bishop, castle.</p>
+<div class="mv"></div>
+<h3>Don't lock your bishop in</h3><p>The light bishop comes out to f5 or g4 before you play e6. Play e6 first and it's stuck behind your own pawns.</p>
+<h3>If they attack with c4</h3><p>Bring the king's knight to f6 <b>first</b>, to defend d5. Don't take the c4 pawn: their bishop takes back and gets developed for free. The rest of the setup is the same idea.</p>
+</div></div></div></section>
+
+<section id="classical"><div class="in"><h2>Classical: they guard with the knight</h2><div class="two top"><div class="view" data-l="classical"></div><div>
+<p class="say">Take, let them take back, then attack the knight with your bishop.</p>
+<div class="mv"></div>
+<h3>Watch your bishop</h3><p>After h4, White threatens h5, and the bishop on g6 would have nowhere to go. Playing h6 gives it a square on h7.</p>
+<h3>After that</h3><p>The theory runs deep, but few opponents know it either. Develop, castle and play normal chess.</p>
+</div></div></div></section>
+
+<section id="practice"><div class="in"><h2>Now play it from memory</h2><div class="two"><div><div class="bd"><div id="pb"></div><div class="sq" id="sq"></div></div></div><div>
+<p>Tap one of your pieces, then the square it goes to. White answers by itself.</p>
+<div class="pick" id="pick"></div>
+<p id="msg" aria-live="polite"></p>
+<div class="pick"><button id="hint">Show me the move</button><button id="again">Start over</button></div>
+<p id="score"></p></div></div></div></section>
+
+<footer><div class="in"><p>Based on the first five and a half minutes of <a href="https://www.youtube.com/watch?v=0p_881Nwoo4">Learn the Caro-Kann in 8 Minutes</a> by ChessPage1. White's moves are examples, since opponents will vary. The h6 reply in the Classical and Nc6 as the follow-up to c4 are additions; the video only says to avoid the trap and keep the same setup.</p></div></footer>
+<script>{
+const L={"advance": [["e4", "e2", "e4"], ["c6", "c7", "c6"], ["d4", "d2", "d4"], ["d5", "d7", "d5"], ["e5", "e4", "e5"], ["c5", "c6", "c5"], ["dxc5", "d4", "c5"], ["Nc6", "b8", "c6"], ["Nf3", "g1", "f3"], ["Bg4", "c8", "g4"], ["Be2", "f1", "e2"], ["e6", "e7", "e6"], ["Be3", "c1", "e3"], ["Nge7", "g8", "e7"], ["h3", "h2", "h3"], ["Bxf3", "g4", "f3"], ["Bxf3", "e2", "f3"], ["Nxe5", "c6", "e5"]], "exchange": [["e4", "e2", "e4"], ["c6", "c7", "c6"], ["d4", "d2", "d4"], ["d5", "d7", "d5"], ["exd5", "e4", "d5"], ["cxd5", "c6", "d5"], ["Nf3", "g1", "f3"], ["Nc6", "b8", "c6"], ["Be2", "f1", "e2"], ["Nf6", "g8", "f6"], ["O-O", "e1", "g1"], ["Bf5", "c8", "f5"], ["Nc3", "b1", "c3"], ["e6", "e7", "e6"], ["h3", "h2", "h3"], ["Bd6", "f8", "d6"], ["Be3", "c1", "e3"], ["O-O", "e8", "g8"]], "c4": [["e4", "e2", "e4"], ["c6", "c7", "c6"], ["d4", "d2", "d4"], ["d5", "d7", "d5"], ["exd5", "e4", "d5"], ["cxd5", "c6", "d5"], ["c4", "c2", "c4"], ["Nf6", "g8", "f6"], ["Nc3", "b1", "c3"], ["Nc6", "b8", "c6"]], "classical": [["e4", "e2", "e4"], ["c6", "c7", "c6"], ["d4", "d2", "d4"], ["d5", "d7", "d5"], ["Nc3", "b1", "c3"], ["dxe4", "d5", "e4"], ["Nxe4", "c3", "e4"], ["Bf5", "c8", "f5"], ["Ng3", "e4", "g3"], ["Bg6", "f5", "g6"], ["h4", "h2", "h4"], ["h6", "h7", "h6"]]};
+const N={
+advance:{start:13,t:{2:'Always first: c6 prepares d5.',4:'Always second: challenge the e4 pawn.',5:'White pushes past. This is the Advance.',6:'Hit the centre straight away.',7:'White often takes. If they defend instead, carry on the same way.',8:'The knight attacks e5.',9:'White defends e5 with the knight. Your bishop was waiting for this.',10:'Pin the knight to the queen.',12:'Now your dark bishop looks at c5.',13:'The whole plan in one picture. Knight and pin work on e5, the bishop eyes c5, and the other knight heads for f5.',14:'On its way to f5 to hit the bishop on e3. (If that bishop were on f4, you would go to g6.)',15:'White attacks your bishop. No problem, trade it.',16:'You remove the defender of e5.',18:'The e5 pawn has fallen.'},
+a:{13:['c6e5','g4f3','f8c5','g8e7','e7f5'],14:['e7f5','f5e3'],10:['g4d1']}},
+exchange:{start:18,t:{2:'Always first.',4:'Always second.',5:'White takes. This is the Exchange.',6:'Take back with the c-pawn.',8:'Queen\'s knight first, pressing on d4.',10:'King\'s knight takes the short route.',12:'Bishop out before e6. Here f5; g4 is fine too, and is the one to use if White\'s bishop is on d3.',14:'Now e6 is safe, because the bishop is already outside.',16:'The other bishop joins in.',18:'Castle. This is the setup to picture whenever they take on d5.'},a:{}},
+classical:{start:12,t:{2:'Always first.',4:'Always second.',5:'White guards e4 with the knight. This is the Classical.',6:'Take the pawn.',7:'White takes back. Each side has lost a centre pawn.',8:'Bishop out, attacking the knight.',9:'The knight moves and attacks your bishop.',10:'Step back to g6.',11:'Danger: the next push, h5, would trap the bishop.',12:'Now the bishop can drop to h7 if White plays h5.'},a:{8:['f5e4'],11:['h4h5','h5g6'],12:['g6h7']}},
+c4:{t:{}}};
+const NAME={advance:'They push',exchange:'They take',c4:'They take, then c4',classical:'They guard'};
+const shape={
+P:'<circle cx="22.5" cy="14" r="6"/><path d="M17 20h11l-2 3c1 6 3 9 7 12v4H12v-4c4-3 6-6 7-12z"/>',
+R:'<path d="M12 8h5v4h3V8h5v4h3V8h5v9l-4 3v11l4 4v4H12v-4l4-4V20l-4-3z"/>',
+B:'<circle cx="22.5" cy="8" r="2.8"/><path d="M22.5 11c6 4 9 9 8 14-.5 3-3 5-3 5l1 4h5v5h-22v-5h5l1-4s-2.500-2-3-5c-1-5 2-10 8-14z"/><path class="d" d="M22.500 17v9M18.500 21h8"/>',
+N:'<path d="M14 39c0-9 9-11 8-18-3 3-6 3-8 6-2 2-5 1-6-2 0-3 4-7 6-12l-1-6 5 3 3-3 2 4c9 2 13 11 12 28z"/><circle class="e" cx="17.500" cy="15.500" r="1.500"/>',
+Q:'<path d="M10 14l5 9 2-13 5.500 12L28 10l2 13 5-9-3 18 1 7H12l1-7z"/><circle cx="10" cy="12.500" r="2.500"/><circle cx="17" cy="8.500" r="2.500"/><circle cx="28" cy="8.500" r="2.500"/><circle cx="35" cy="12.500" r="2.500"/><path class="d" d="M13.500 32h18"/>',
+K:'<path d="M21 4h3v3h3v3h-3v5h-3v-5h-3V7h3z"/><path d="M22.500 21c-2-7-14-7-14 1 0 4 4 7 5 10l-1 7h20l-1-7c1-3 5-6 5-10 0-8-12-8-14-1z"/><path class="d" d="M13.500 32h18"/>'};
+const xy=s=>[7-(s.charCodeAt(0)-97),+s[1]-1];
+const start=()=>{const b={};'RNBQKBNR'.split('').forEach((p,i)=>{const f='abcdefgh'[i];b[f+1]='w'+p;b[f+2]='wP';b[f+7]='bP';b[f+8]='b'+p});return b};
+const go=(b,m)=>{const[,f,t]=m;b[t]=b[f];delete b[f];if(b[t][1]=='K'&&f[0]=='e'&&t[0]=='g'){b['f'+f[1]]=b['h'+f[1]];delete b['h'+f[1]]}};
+const at=(l,n)=>{const b=start();L[l].slice(0,n).forEach(m=>go(b,m));return b};
+const arrow=(a,c)=>{let[x,y]=xy(a.slice(0,2)),[u,v]=xy(a.slice(2)),d=Math.hypot(u-x,v-y),p=(u-x)/d,q=(v-y)/d,k=45,X=x*k+22.5+p*14,Y=y*k+22.5+q*14,U=u*k+22.5-p*4,V=v*k+22.5-q*4,A=U-p*15,B=V-q*15;
+return`<path d="M${X} ${Y}L${A} ${B}" stroke="${c}" stroke-width="6.500"/><path d="M${U} ${V}L${A-q*10} ${B+p*10}L${A+q*10} ${B-p*10}z" fill="${c}"/>`};
+const draw=(el,b,ar=[],last,label='Chess board, Black at the bottom')=>{let s='';
+for(let r=0;r<8;r++)for(let c=0;c<8;c++){const n='hgfedcba'[c]+(r+1),dk=(c+r)%2,L2=last&&last.includes(n);s+=`<rect x="${c*45}" y="${r*45}" width="45" height="45" fill="${L2?(dk?'#f0a878':'#ffd0b0'):dk?'#7f9ceb':'#e9eeff'}"/>`;
+const fc=dk?'#fff':'#3f5cb5';if(!c)s+=`<text x="2.500" y="${r*45+11}" fill="${fc}">${r+1}</text>`;if(r==7)s+=`<text x="${c*45+36}" y="357" fill="${fc}">${n[0]}</text>`}
+for(const n in b){const[x,y]=xy(n),w=b[n][0]=='w';s+=`<g transform="translate(${x*45+1.6} ${y*45+1.4}) scale(.93)" fill="${w?'#fff':'#131a3d'}" stroke="${w?'#131a3d':'#131a3d'}" stroke-width="1.800" stroke-linejoin="round" style="--c:${w?'#131a3d':'#fff'}">${shape[b[n][1]]}</g>`}
+el.innerHTML=`<svg viewBox="0 0 360 360" role="img" aria-label="${label}" font-family="Familjen Grotesk,sans-serif" font-size="11" font-weight="700"><style>.d{fill:none;stroke:var(--c);stroke-width:2}.e{fill:var(--c);stroke:none}</style>${s}<g opacity=".9">${ar.map(a=>typeof a=='string'?arrow(a,'#ff6a13'):arrow(...a)).join('')}</g></svg>`};
+draw(document.getElementById('hero'),at('advance',4),['e4e5','e4d5',['b1c3','#2446b8']],null,'Position after e4 c6, d4 d5. Arrows show White pushing to e5, taking on d5, or guarding with the knight on c3');
+
+document.querySelectorAll('.view').forEach(v=>{const l=v.dataset.l,M=L[l],mv=v.parentNode.querySelector('.mv');let n=N[l].start;
+v.innerHTML='<div class="bd"></div><div class="nav"><button>Back</button><button>Next move</button></div><p class="cap" aria-live="polite"></p>';
+const[bd,nav,cap]=v.children,[bk,nx]=nav.children;
+mv.innerHTML=M.map((m,i)=>(i%2?'':`<span>${i/2+1}.</span>`)+`<button class="${i%2?'k':''}" data-i="${i+1}">${m[0]}</button>`).join('');
+const show=k=>{n=k;const m=M[n-1];draw(bd,at(l,n),N[l].a[n]||[],m&&[m[1],m[2]]);cap.textContent=N[l].t[n]||(n?'White plays '+m[0]+'.':'Starting position. White moves first.');bk.disabled=!n;nx.disabled=n==M.length;mv.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.i==n))};
+bk.onclick=()=>show(n-1);nx.onclick=()=>show(n+1);mv.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};show(n)});
+
+const $=i=>document.getElementById(i);let line='advance',n=0,sel=null,clean=true,done={},tm;
+try{done=JSON.parse(localStorage.getItem('ck-clean'))||{}}catch{}
+$('sq').innerHTML=[...Array(64)].map((_,i)=>{const s='hgfedcba'[i%8]+((i>>3)+1);return`<button data-s="${s}" aria-label="${s}"></button>`}).join('');
+$('pick').innerHTML=Object.keys(NAME).map(k=>`<button data-k="${k}">${NAME[k]}</button>`).join('');
+const paint=ar=>{const m=L[line][n-1];draw($('pb'),at(line,n),ar,m&&[m[1],m[2]]);document.querySelectorAll('#sq button').forEach(b=>b.classList.toggle('on',b.dataset.s==sel));document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==line));const c=done[line]||0;$('score').textContent=c?`Runs of this line without a mistake: ${c}`:'No clean run of this line yet.'};
+const white=pre=>{const m=L[line][n];if(!m){if(clean){done[line]=(done[line]||0)+1;try{localStorage.setItem('ck-clean',JSON.stringify(done))}catch{}}$('msg').textContent=clean?'Done, with no mistakes. Try another line.':'Line finished. Start over and try for a clean run.';paint();return}
+n++;$('msg').textContent=`${pre||''}White played ${m[0]}. Your move.`;paint()};
+const reset=()=>{clearTimeout(tm);n=0;sel=null;clean=true;white()};
+$('sq').onclick=e=>{const s=e.target.dataset.s,m=L[line][n];if(!s||!m||n%2==0)return;const p=at(line,n)[s];
+if(p&&p[0]=='b'){sel=sel==s?null:s;paint();return}if(!sel)return;
+if(sel==m[1]&&s==m[2]){n++;sel=null;$('msg').textContent=m[0]+' is right.';paint();tm=setTimeout(()=>white(m[0]+' is right. '),650)}
+else{clean=false;sel=null;$('msg').textContent='Not the move for this line. Try again, or ask to see it.';paint()}};
+$('pick').onclick=e=>{const k=e.target.dataset.k;if(k){line=k;reset()}};
+$('again').onclick=reset;$('hint').onclick=()=>{const m=L[line][n];if(m&&n%2){clean=false;sel=null;paint([m[1]+m[2]]);$('msg').textContent='Play '+m[0]+'.'}};
+reset();
+}</script></body></html>

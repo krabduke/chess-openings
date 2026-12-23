@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>London System help sheet</title>
+<meta name="claude:search" content="A chess study sheet for playing the London System as White. Shows the seven-move setup, answers to five common Black replies and two king-side attacks on drawn boards with arrows, plus a practice board where you play White's moves from memory. Bold red boards with blue arrows. Also: opening cheat sheet, chess opening trainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#220a0e);--ink:light-dark(#2a0c12,#fff0ef);--soft:light-dark(#ffe7e4,#3a1218);--blue:#b51d2a;--or:#1f5fe0;--btn:light-dark(#fff,#220a0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(28px,4vw,56px) max(16px,5vw)}
+.in{max-width:1080px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.top{align-items:start}
+header,#practice{background:var(--blue);color:#fff}
+section:nth-of-type(even):not(#practice){background:var(--soft)}
+h1,h2{line-height:1.05;margin:0 0 14px;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:18px;margin:20px 0 4px}p{margin:0 0 12px;max-width:62ch}ul{margin:0;padding-left:1.1em}li{margin:5px 0}
+.if{display:grid;gap:10px;margin-top:18px}
+.if a{display:block;background:#fff;color:#2a0c12;padding:12px 16px;text-decoration:none;border-radius:6px}
+.if b{display:block;font-size:21px;line-height:1.2}
+.if a:hover{background:#ffe0dc}
+.bd{position:relative;max-width:460px;width:100%;margin:auto}.bd svg{display:block;width:100%;border-radius:4px}
+.cap{max-width:460px;margin:10px auto 0;min-height:4.6em}
+.nav{display:flex;gap:8px;max-width:460px;margin:10px auto 0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:2px solid currentColor;background:transparent;border-radius:6px;padding:4px 14px}
+.nav button{flex:1;font-weight:700}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.mv{display:grid;grid-template-columns:1.6em minmax(0,1fr) minmax(0,1fr);gap:4px 6px;align-items:center;max-width:360px}
+.mv button{border:0;text-align:left;padding:4px 12px}.mv button.k{font-weight:700;background:var(--btn);box-shadow:inset 0 0 0 1px light-dark(#eeb9b4,#74333b)}
+.mv button[aria-current=true]{background:var(--or);color:#fff;box-shadow:none}
+.say{font-size:clamp(20px,2.4vw,25px);line-height:1.25;font-weight:700}
+.sq{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
+.sq button{min-height:0;border:0;border-radius:0;padding:0}.sq .on{box-shadow:inset 0 0 0 4px var(--or)}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px clamp(20px,3vw,40px)}.ans h3{font-size:21px;line-height:1.2;margin:12px 0 4px}.ans .bd{max-width:none}
+:root{--foc:#1f5fe0}header :focus-visible,#practice :focus-visible{outline-color:#fff}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.pick button[aria-pressed=true]{background:#fff;color:#2a0c12;border-color:#fff}
+#msg{font-size:22px;line-height:1.3;font-weight:700;min-height:4em}
+footer{font-size:15px}footer a{color:inherit}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="in two"><div>
+<h1>London System help sheet</h1>
+<p>You are White. Build this same shape against almost anything, in this order:</p>
+<p class="say">d4, Bf4, e3, Nf3, Nd2, c3, Bd3</p>
+<nav class="if">
+<a href="#setup"><b>Build the setup</b>Seven moves, and why this order</a>
+<a href="#answers"><b>Adjust when Black interferes</b>Five moves to watch for</a>
+<a href="#attack"><b>Attack the king</b>Knight to e5, then the queen</a></nav>
+</div><div><div class="bd" id="hero"></div></div></div></header>
+
+<section id="setup"><div class="in"><h2>Build the setup</h2><div class="two top"><div class="view" data-l="setup"></div><div>
+<p class="say">Bishop out before e3. Knights next, then c3, and Bd3 to finish.</p>
+<div class="mv"></div>
+<h3>What each piece is for</h3><ul>
+<li><b>Pawns on c3, d4, e3</b> make a pyramid that's hard to break.</li>
+<li><b>Dark bishop on f4</b> controls e5. It must leave before you play e3, or it gets stuck.</li>
+<li><b>Knights on f3 and d2</b>: the f3 knight is the one that will jump to e5.</li>
+<li><b>Light bishop on d3</b> points at h7, beside Black's castled king.</li></ul>
+</div></div></div></section>
+
+<section id="answers"><div class="in"><h2>When Black interferes</h2>
+<p>The highlighted squares show Black's move. The arrow is your answer.</p><div class="ans">
+<div><div class="bd"></div><h3>Bishop to d6: slide back to g3</h3><p>Don't trade, or Black takes back and you lose control of e5. If they take on g3, take back with the h-pawn and your rook gets an open file.</p></div>
+<div><div class="bd"></div><h3>Bishop to f5: challenge with Bd3</h3><p>Do it straight away, but let them take first. Then take back with the queen.</p></div>
+<div><div class="bd"></div><h3>Pawn to c4: drop back to c2</h3><p>Just one square. The bishop still points at the king's side.</p></div>
+<div><div class="bd"></div><h3>Bishop to b4: push c3</h3><p>You wanted c3 anyway. The bishop has to move, and you carry on.</p></div>
+<div><div class="bd"></div><h3>Queen to b6: queen to b3</h3><p>This protects the b2 pawn. If they trade queens, take back with the a-pawn and your other rook gets an open file.</p></div>
+</div></div></section>
+
+<section id="attack"><div class="in"><h2>The main attack</h2><div class="two top"><div class="view" data-l="attack"></div><div>
+<p class="say">Knight to e5, they take, pawn takes back, queen to h5.</p>
+<div class="mv"></div>
+<h3>If the attack fizzles out</h3><p>That's fine, your position is still solid. Keep bringing pieces toward the king and look for tactics.</p>
+</div></div></div></section>
+
+<section id="hfile"><div class="in"><h2>The open-file attack</h2><div class="two top"><div class="view" data-l="hfile"></div><div>
+<p class="say">If they traded on g3, the same knight jump can win the h7 pawn.</p>
+<div class="mv"></div>
+<h3>Why it works</h3><p>The knight on f6 guards h7. Your pawn on e5 chases it away, and then your bishop and rook both attack h7.</p>
+</div></div></div></section>
+
+<section id="practice"><div class="in"><h2>Now play it from memory</h2><div class="two"><div><div class="bd"><div id="pb"></div><div class="sq" id="sq"></div></div></div><div>
+<p>Tap one of your pieces, then the square it goes to. Black answers by itself.</p>
+<div class="pick" id="pick"></div>
+<p id="msg" aria-live="polite"></p>
+<div class="pick"><button id="hint">Show me the move</button><button id="again">Start over</button></div>
+<p id="score"></p></div></div></div></section>
+
+<footer><div class="in"><p>Based on <a href="https://www.youtube.com/watch?v=dksvHyyI_Vo">London System: One Opening against anything</a> by ChessPage1, without the full example games. Black's moves are examples, since opponents will vary. This is a starting plan, so always check for threats before playing the next setup move.</p></div></footer>
+<script>{
+const L={"attack": [["d4", "d2", "d4"], ["d5", "d7", "d5"], ["Bf4", "c1", "f4"], ["Nf6", "g8", "f6"], ["e3", "e2", "e3"], ["e6", "e7", "e6"], ["Nf3", "g1", "f3"], ["Be7", "f8", "e7"], ["Nbd2", "b1", "d2"], ["O-O", "e8", "g8"], ["c3", "c2", "c3"], ["c5", "c7", "c5"], ["Bd3", "f1", "d3"], ["Nc6", "b8", "c6"], ["Ne5", "f3", "e5"], ["Nxe5", "c6", "e5"], ["dxe5", "d4", "e5"], ["Nd7", "f6", "d7"], ["Qh5", "d1", "h5"], ["g6", "g7", "g6"], ["Qh6", "h5", "h6"]], "hfile": [["d4", "d2", "d4"], ["d5", "d7", "d5"], ["Bf4", "c1", "f4"], ["Nf6", "g8", "f6"], ["e3", "e2", "e3"], ["e6", "e7", "e6"], ["Nf3", "g1", "f3"], ["Bd6", "f8", "d6"], ["Bg3", "f4", "g3"], ["Bxg3", "d6", "g3"], ["hxg3", "h2", "g3"], ["O-O", "e8", "g8"], ["Nbd2", "b1", "d2"], ["c6", "c7", "c6"], ["c3", "c2", "c3"], ["Nbd7", "b8", "d7"], ["Bd3", "f1", "d3"], ["Re8", "f8", "e8"], ["Ne5", "f3", "e5"], ["Nxe5", "d7", "e5"], ["dxe5", "d4", "e5"], ["Nd7", "f6", "d7"], ["Bxh7+", "d3", "h7"], ["Kf8", "g8", "f8"], ["Qh5", "d1", "h5"]], "bf5": [["d4", "d2", "d4"], ["d5", "d7", "d5"], ["Bf4", "c1", "f4"], ["Nf6", "g8", "f6"], ["e3", "e2", "e3"], ["Bf5", "c8", "f5"], ["Bd3", "f1", "d3"], ["Bxd3", "f5", "d3"], ["Qxd3", "d1", "d3"]], "c4": [["d4", "d2", "d4"], ["d5", "d7", "d5"], ["Bf4", "c1", "f4"], ["Nf6", "g8", "f6"], ["e3", "e2", "e3"], ["e6", "e7", "e6"], ["Nf3", "g1", "f3"], ["Be7", "f8", "e7"], ["Nbd2", "b1", "d2"], ["O-O", "e8", "g8"], ["c3", "c2", "c3"], ["c5", "c7", "c5"], ["Bd3", "f1", "d3"], ["c4", "c5", "c4"], ["Bc2", "d3", "c2"]], "bb4": [["d4", "d2", "d4"], ["d5", "d7", "d5"], ["Bf4", "c1", "f4"], ["Nc6", "b8", "c6"], ["e3", "e2", "e3"], ["e6", "e7", "e6"], ["Nf3", "g1", "f3"], ["Nf6", "g8", "f6"], ["Nbd2", "b1", "d2"], ["Bb4", "f8", "b4"], ["c3", "c2", "c3"], ["Ba5", "b4", "a5"], ["Bd3", "f1", "d3"]], "qb6": [["d4", "d2", "d4"], ["d5", "d7", "d5"], ["Bf4", "c1", "f4"], ["Nf6", "g8", "f6"], ["e3", "e2", "e3"], ["e6", "e7", "e6"], ["Nf3", "g1", "f3"], ["Bd6", "f8", "d6"], ["Bg3", "f4", "g3"], ["Bxg3", "d6", "g3"], ["hxg3", "h2", "g3"], ["O-O", "e8", "g8"], ["Nbd2", "b1", "d2"], ["c6", "c7", "c6"], ["c3", "c2", "c3"], ["Nbd7", "b8", "d7"], ["Bd3", "f1", "d3"], ["Qb6", "d8", "b6"], ["Qb3", "d1", "b3"], ["Qxb3", "b6", "b3"], ["axb3", "a2", "b3"]]};
+const N={
+setup:{start:13,t:{1:'Always first.',3:'Bishop out before the pawns close it in.',5:'Now e3 is safe.',7:'King\'s knight to f3.',9:'Queen\'s knight to d2, not c3, so the c-pawn stays free.',11:'The pawn pyramid is complete: c3, d4, e3.',13:'Setup complete. The bishop aims at h7, next to the castled king.'},a:{13:['d3h7']}},
+attack:{start:19,t:{14:'A normal developing move. Now start the attack.',15:'Jump in. Pawn and bishop both protect the knight.',16:'Most people take right away.',17:'Take back with the pawn. It now attacks the knight on f6.',18:'The knight has to move, and it no longer guards h7 and h5.',19:'Queen in. The threat is queen takes h7, checkmate.',20:'The usual way to stop the mate.',21:'Settle on h6. Next, push the h-pawn to h4 and h5 to open more lines.'},a:{15:['d4e5','f4e5'],19:['h5h7','d3h7'],21:['h2h4','h4h5']}},
+hfile:{start:22,t:{8:'Black offers a bishop trade.',9:'Slide back. Don\'t take.',10:'Black takes anyway.',11:'Take back with the h-pawn. Your rook now looks straight down the h-file.',17:'Setup complete, with an open file as a bonus.',19:'Same knight jump as before.',20:'This is Black\'s mistake.',21:'The pawn attacks the knight that guards h7.',22:'The knight leaves, so nothing protects h7 but the king. Bishop and rook both hit it.',23:'Take it, with check.',24:'The king steps away.',25:'Here comes the queen.'},a:{11:['h1h7'],22:['d3h7','h1h7']}},
+bf5:{t:{}},c4:{t:{}},bb4:{t:{}},qb6:{t:{}}};
+L.setup=L.attack.slice(0,13);
+const NAME={attack:'Main attack',hfile:'Bishop to d6',bf5:'Bishop to f5',c4:'Pawn to c4',bb4:'Bishop to b4',qb6:'Queen to b6'};
+const shape={
+P:'<circle cx="22.5" cy="14" r="6"/><path d="M17 20h11l-2 3c1 6 3 9 7 12v4H12v-4c4-3 6-6 7-12z"/>',
+R:'<path d="M12 8h5v4h3V8h5v4h3V8h5v9l-4 3v11l4 4v4H12v-4l4-4V20l-4-3z"/>',
+B:'<circle cx="22.5" cy="8" r="2.8"/><path d="M22.5 11c6 4 9 9 8 14-.5 3-3 5-3 5l1 4h5v5h-22v-5h5l1-4s-2.500-2-3-5c-1-5 2-10 8-14z"/><path class="d" d="M22.500 17v9M18.500 21h8"/>',
+N:'<path d="M14 39c0-9 9-11 8-18-3 3-6 3-8 6-2 2-5 1-6-2 0-3 4-7 6-12l-1-6 5 3 3-3 2 4c9 2 13 11 12 28z"/><circle class="e" cx="17.500" cy="15.500" r="1.500"/>',
+Q:'<path d="M10 14l5 9 2-13 5.500 12L28 10l2 13 5-9-3 18 1 7H12l1-7z"/><circle cx="10" cy="12.500" r="2.500"/><circle cx="17" cy="8.500" r="2.500"/><circle cx="28" cy="8.500" r="2.500"/><circle cx="35" cy="12.500" r="2.500"/><path class="d" d="M13.500 32h18"/>',
+K:'<path d="M21 4h3v3h3v3h-3v5h-3v-5h-3V7h3z"/><path d="M22.500 21c-2-7-14-7-14 1 0 4 4 7 5 10l-1 7h20l-1-7c1-3 5-6 5-10 0-8-12-8-14-1z"/><path class="d" d="M13.500 32h18"/>'};
+const xy=s=>[s.charCodeAt(0)-97,8-s[1]];
+const start=()=>{const b={};'RNBQKBNR'.split('').forEach((p,i)=>{const f='abcdefgh'[i];b[f+1]='w'+p;b[f+2]='wP';b[f+7]='bP';b[f+8]='b'+p});return b};
+const go=(b,m)=>{const[,f,t]=m;b[t]=b[f];delete b[f];if(b[t][1]=='K'&&f[0]=='e'&&t[0]=='g'){b['f'+f[1]]=b['h'+f[1]];delete b['h'+f[1]]}};
+const at=(l,n)=>{const b=start();L[l].slice(0,n).forEach(m=>go(b,m));return b};
+const arrow=(a,c)=>{let[x,y]=xy(a.slice(0,2)),[u,v]=xy(a.slice(2)),d=Math.hypot(u-x,v-y),p=(u-x)/d,q=(v-y)/d,k=45,X=x*k+22.5+p*14,Y=y*k+22.5+q*14,U=u*k+22.5-p*4,V=v*k+22.5-q*4,A=U-p*15,B=V-q*15;
+return`<path d="M${X} ${Y}L${A} ${B}" stroke="${c}" stroke-width="6.500"/><path d="M${U} ${V}L${A-q*10} ${B+p*10}L${A+q*10} ${B-p*10}z" fill="${c}"/>`};
+const draw=(el,b,ar=[],last,label='Chess board, White at the bottom')=>{let s='';
+for(let r=0;r<8;r++)for(let c=0;c<8;c++){const n='abcdefgh'[c]+(8-r),dk=(c+r)%2,L2=last&&last.includes(n);s+=`<rect x="${c*45}" y="${r*45}" width="45" height="45" fill="${L2?(dk?'#8fb0f2':'#c5d7ff'):dk?'#e08a83':'#fff0ed'}"/>`;
+const fc=dk?'#fff':'#a83a3a';if(!c)s+=`<text x="2.500" y="${r*45+11}" fill="${fc}">${8-r}</text>`;if(r==7)s+=`<text x="${c*45+36}" y="357" fill="${fc}">${n[0]}</text>`}
+for(const n in b){const[x,y]=xy(n),w=b[n][0]=='w';s+=`<g transform="translate(${x*45+1.6} ${y*45+1.4}) scale(.93)" fill="${w?'#fff':'#2a0c12'}" stroke="${w?'#2a0c12':'#2a0c12'}" stroke-width="1.800" stroke-linejoin="round" style="--c:${w?'#2a0c12':'#fff'}">${shape[b[n][1]]}</g>`}
+el.innerHTML=`<svg viewBox="0 0 360 360" role="img" aria-label="${label}" font-family="Familjen Grotesk,sans-serif" font-size="11" font-weight="700"><style>.d{fill:none;stroke:var(--c);stroke-width:2}.e{fill:var(--c);stroke:none}</style>${s}<g opacity=".9">${ar.map(a=>typeof a=='string'?arrow(a,'#1f5fe0'):arrow(...a)).join('')}</g></svg>`};
+const only=at('setup',13);for(const s in only)if(only[s][0]=='b')delete only[s];
+draw(document.getElementById('hero'),only,[],null,'The London setup: pawns on c3, d4, e3, bishops on d3 and f4, knights on d2 and f3');
+[['hfile',8,['f4g3']],['bf5',6,['f1d3']],['c4',14,['d3c2']],['bb4',10,['c2c3']],['qb6',18,['d1b3']]].forEach(([l,k,ar],i)=>{const m=L[l][k-1];draw(document.querySelectorAll('.ans .bd')[i],at(l,k),ar,[m[1],m[2]],'Position after Black plays '+m[0]+', with your answer as an arrow')});
+
+document.querySelectorAll('.view').forEach(v=>{const l=v.dataset.l,M=L[l],mv=v.parentNode.querySelector('.mv');let n=N[l].start;
+v.innerHTML='<div class="bd"></div><div class="nav"><button>Back</button><button>Next move</button></div><p class="cap" aria-live="polite"></p>';
+const[bd,nav,cap]=v.children,[bk,nx]=nav.children;
+mv.innerHTML=M.map((m,i)=>(i%2?'':`<span>${i/2+1}.</span>`)+`<button class="${i%2?'':'k'}" data-i="${i+1}">${m[0]}</button>`).join('');
+const show=k=>{n=k;const m=M[n-1];draw(bd,at(l,n),N[l].a[n]||[],m&&[m[1],m[2]]);cap.textContent=N[l].t[n]||(n?(n%2?'You play ':'Black plays ')+m[0]+'.':'Starting position. You move first.');bk.disabled=!n;nx.disabled=n==M.length;mv.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.i==n))};
+bk.onclick=()=>show(n-1);nx.onclick=()=>show(n+1);mv.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};show(n)});
+
+const $=i=>document.getElementById(i);let line='attack',n=0,sel=null,clean=true,done={},tm;
+try{done=JSON.parse(localStorage.getItem('london-clean'))||{}}catch{}
+$('sq').innerHTML=[...Array(64)].map((_,i)=>{const s='abcdefgh'[i%8]+(8-(i>>3));return`<button data-s="${s}" aria-label="${s}"></button>`}).join('');
+$('pick').innerHTML=Object.keys(NAME).map(k=>`<button data-k="${k}">${NAME[k]}</button>`).join('');
+const paint=ar=>{const m=L[line][n-1];draw($('pb'),at(line,n),ar,m&&[m[1],m[2]]);document.querySelectorAll('#sq button').forEach(b=>b.classList.toggle('on',b.dataset.s==sel));document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==line));const c=done[line]||0;$('score').textContent=c?`Runs of this line without a mistake: ${c}`:'No clean run of this line yet.'};
+const white=pre=>{const m=L[line][n];if(n>=L[line].length){if(clean){done[line]=(done[line]||0)+1;try{localStorage.setItem('london-clean',JSON.stringify(done))}catch{}}$('msg').textContent=clean?'Done, with no mistakes. Try another line.':'Line finished. Start over and try for a clean run.';paint();return}
+n++;$('msg').textContent=`${pre||''}Black played ${m[0]}. Your move.`;paint()};
+const reset=()=>{clearTimeout(tm);n=0;sel=null;clean=true;$('msg').textContent='You start. Play your first move.';paint()};
+$('sq').onclick=e=>{const s=e.target.dataset.s,m=L[line][n];if(!s||!m||n%2)return;const p=at(line,n)[s];
+if(p&&p[0]=='w'){sel=sel==s?null:s;paint();return}if(!sel)return;
+if(sel==m[1]&&s==m[2]){n++;sel=null;$('msg').textContent=m[0]+' is right.';paint();tm=setTimeout(()=>white(m[0]+' is right. '),650)}
+else{clean=false;sel=null;$('msg').textContent='Not the move for this line. Try again, or ask to see it.';paint()}};
+$('pick').onclick=e=>{const k=e.target.dataset.k;if(k){line=k;reset()}};
+$('again').onclick=reset;$('hint').onclick=()=>{const m=L[line][n];if(m&&n%2==0){clean=false;sel=null;paint([m[1]+m[2]]);$('msg').textContent='Play '+m[0]+'.'}};
+reset();
+}</script></body></html>
