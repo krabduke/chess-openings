@@ -7,6 +7,7 @@ Open `chess-openings.html` in a browser and pick your colour. No install needed.
 - **Cheat sheet:** the main variations on boards with arrows, move by move
 - **Games:** five real games with explanations
 - **Practice:** play the opening moves from memory
+- **Extra:** secondary opening lines and tips from the videos, kept apart from the main sheet
 
 ## Files
 
